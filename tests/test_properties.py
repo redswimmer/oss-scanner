@@ -80,9 +80,8 @@ def test_guidelines_cannot_hold_a_verdict_line(before, indent, word, after):
 
 # --- comments on the pull request ---
 
-
-# The characters with a meaning in a table's code span, more often than chance gives them.
-MARKDOWN = st.text(st.characters() | st.sampled_from("`|\r\n"))
+# Often with a character that would end the code span, the table cell or the line: random text rarely has one.
+MARKDOWN = st.text() | st.builds("{}{}{}".format, st.text(), st.sampled_from("`|\r\n"), st.text())
 
 
 @given(text=MARKDOWN, limit=st.integers(min_value=1))
